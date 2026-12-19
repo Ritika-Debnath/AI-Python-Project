@@ -1,0 +1,137 @@
+<!--This template renders the primary workspace. It allows user either to paste text or
+Upload resume files -->
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <p class="eyebrow">Workspace</p>
+        <h1 class="page-title">Resume Analyzer</h1>
+        <p class="page-subtitle">Welcome back, <strong>{{ user }}</strong>. Paste your resume or upload a file and choose your target role.</p>
+    </div>
+</div>
+
+<div class="card upload-card">
+    <form method="POST" enctype="multipart/form-data" class="analyzer-form">
+        <div class="form-group">
+            <label for="resume">Paste Resume Text <span class="optional-tag">Optional</span></label>
+            <textarea id="resume" name="resume" placeholder="Paste your resume content here..."></textarea>
+        </div>
+
+        <div class="upload-divider">
+            <span>OR</span>
+        </div>
+
+        <div class="form-group">
+            <label for="file">Upload Resume File <span class="optional-tag">PDF or DOCX</span></label>
+            <div class="file-upload-box">
+                <input type="file" id="file" name="file">
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="role">Target Role</label>
+            <input type="text" id="role" name="role" placeholder="e.g. Backend Engineer, Data Scientist, ML Engineer" required>
+        </div>
+
+        <button type="submit" class="btn-primary btn-full btn-lg">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 2L14.4 9.6L22 12L14.4 14.4L12 22L9.6 14.4L2 12L9.6 9.6L12 2Z"/>
+            </svg>
+            Analyze Resume
+        </button>
+    </form>
+</div>
+
+{% if result %}
+<div class="results-section">
+    {% if result.get('error') %}
+    <div class="alert-error">
+        <strong>Analysis Error:</strong> {{ result.get('error') }}
+    </div>
+    {% endif %}
+
+    <div class="results-header">
+        <h2>Analysis Report</h2>
+        <span class="target-pill">Target Role</span>
+    </div>
+
+    <div class="results-grid">
+        <!-- Existing Skills -->
+        <div class="card result-card">
+            <div class="result-card-header">
+                <span class="icon-badge icon-green">✓</span>
+                <h3>Existing Skills</h3>
+            </div>
+            {% if result.get('skills') %}
+            <div class="chip-list">
+                {% for s in result.get('skills', []) %}
+                    <span class="chip chip-green">{{ s }}</span>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="empty-note">No matching existing skills detected for this role.</p>
+            {% endif %}
+        </div>
+
+        <!-- Missing Skills -->
+        <div class="card result-card">
+            <div class="result-card-header">
+                <span class="icon-badge icon-amber">!</span>
+                <h3>Missing Skills</h3>
+            </div>
+            {% if result.get('missing_skills') %}
+            <div class="chip-list">
+                {% for s in result.get('missing_skills', []) %}
+                    <span class="chip chip-amber">{{ s }}</span>
+                {% endfor %}
+            </div>
+            {% else %}
+            <p class="empty-note">No missing skills found.</p>
+            {% endif %}
+        </div>
+
+        <!-- Roadmap -->
+        <div class="card result-card result-card-wide">
+            <div class="result-card-header">
+                <span class="icon-badge icon-blue">↗</span>
+                <h3>Learning Roadmap</h3>
+            </div>
+            {% if result.get('roadmap') %}
+            <ol class="roadmap-list">
+                {% for step in result.get('roadmap', []) %}
+                    <li>
+                        <span class="step-num">{{ loop.index }}</span>
+                        <span class="step-text">{{ step }}</span>
+                    </li>
+                {% endfor %}
+            </ol>
+            {% else %}
+            <p class="empty-note">No roadmap steps generated.</p>
+            {% endif %}
+        </div>
+
+        <!-- Interview Questions -->
+        <div class="card result-card result-card-wide">
+            <div class="result-card-header">
+                <span class="icon-badge icon-purple">?</span>
+                <h3>Interview Questions</h3>
+            </div>
+            {% if result.get('interview_questions') %}
+            <ul class="question-list">
+                {% for q in result.get('interview_questions', []) %}
+                    <li>
+                        <span class="q-badge">Q</span>
+                        <span>{{ q }}</span>
+                    </li>
+                {% endfor %}
+            </ul>
+            {% else %}
+            <p class="empty-note">No interview questions generated.</p>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endif %}
+{% endblock %}

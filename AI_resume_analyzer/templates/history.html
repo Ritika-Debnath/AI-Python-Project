@@ -1,0 +1,97 @@
+<!--This template iterates through all saved analysis reports from TiDB/SQLAlchemy for the logged-in user.
+ It displays a 150-character resume preview along with saved **skill gaps**, **roadmaps**, and **interview preparation lists**-->
+
+{% extends "base.html" %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <p class="eyebrow">Saved Reports</p>
+        <h1 class="page-title">Your History</h1>
+        <p class="page-subtitle">Review all your previous resume analyses and roadmaps.</p>
+    </div>
+</div>
+
+{% if reports %}
+    <div class="history-list">
+        {% for report in reports %}
+        <div class="card history-card">
+            <div class="resume-preview-box">
+                <span class="preview-label">Resume Preview</span>
+                <p>{{ report.resume[:150] }}...</p>
+            </div>
+
+            <div class="results-grid">
+                <div class="result-card">
+                    <div class="result-card-header">
+                        <span class="icon-badge icon-green">✓</span>
+                        <h3>Skills</h3>
+                    </div>
+                    <div class="chip-list">
+                        {% for s in report.result.get('skills', []) %}
+                            <span class="chip chip-green">{{ s }}</span>
+                        {% else %}
+                            <p class="empty-note">None detected</p>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="result-card">
+                    <div class="result-card-header">
+                        <span class="icon-badge icon-amber">!</span>
+                        <h3>Missing Skills</h3>
+                    </div>
+                    <div class="chip-list">
+                        {% for s in report.result.get('missing_skills', []) %}
+                            <span class="chip chip-amber">{{ s }}</span>
+                        {% else %}
+                            <p class="empty-note">None</p>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <div class="result-card result-card-wide">
+                    <div class="result-card-header">
+                        <span class="icon-badge icon-blue">↗</span>
+                        <h3>Roadmap</h3>
+                    </div>
+                    <ol class="roadmap-list">
+                        {% for step in report.result.get('roadmap', []) %}
+                            <li>
+                                <span class="step-num">{{ loop.index }}</span>
+                                <span class="step-text">{{ step }}</span>
+                            </li>
+                        {% else %}
+                            <p class="empty-note">No roadmap saved</p>
+                        {% endfor %}
+                    </ol>
+                </div>
+
+                <div class="result-card result-card-wide">
+                    <div class="result-card-header">
+                        <span class="icon-badge icon-purple">?</span>
+                        <h3>Interview Questions</h3>
+                    </div>
+                    <ul class="question-list">
+                        {% for q in report.result.get('interview_questions', []) %}
+                            <li>
+                                <span class="q-badge">Q</span>
+                                <span>{{ q }}</span>
+                            </li>
+                        {% else %}
+                            <p class="empty-note">No questions saved</p>
+                        {% endfor %}
+                    </ul>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+{% else %}
+    <div class="card empty-state">
+        <h3>No reports yet</h3>
+        <p>Analyze your first resume from the dashboard to see it here.</p>
+        <a href="/dashboard" class="btn-primary">Go to Dashboard</a>
+    </div>
+{% endif %}
+{% endblock %}

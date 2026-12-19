@@ -1,0 +1,51 @@
+A) ABOUT STUDENT RESULT MANAGER PROJECT:-
+ conditional : logic
+ loops : menu system
+ dictionary : store data
+
+ Teacher can do:-
+ 1. Add student
+ 2. View all students
+ 3. Check results
+ 4. Exit
+
+
+---------------------------------
+B) ABOUT PASSWORD MANAGER PROGRAM :-
+    We will use this logics :-
+1. dictionary
+2. loops
+3. conditional
+4. module
+5. file-handling
+
+Operations can be performed:
+1. save password
+2. View
+3. Generate
+4. Exit
+
+we will learn about :-
+-> random module (how to randomly generate passwords)
+-> file read/write
+
+
+---------------------------------
+C) ABOUT AI RESUME ANALYZER:
+
+We will use :-
+python, flask, database tidb, gemini
+
+We gonna made a --> Dashboard --> User login/signup
+
+upload - resume pdf/docx (Data_Analyst.pdf)
+
+Role: I want to become a backend engineer
+
+Tool : Resume analyse + Role
+
+AI will suggest :- 
+Skills -
+New Skills -
+Interview ques -
+Project Ideas -
