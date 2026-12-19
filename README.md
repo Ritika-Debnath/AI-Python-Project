@@ -60,9 +60,9 @@ AI_resume_analyzer/
 3. Enter your **Target Role** (e.g., Backend Engineer, ML Engineer, Data Scientist).
 4. Click **Analyze Resume**.
 5. Gemini evaluates your resume and returns:
-  ✅ Existing relevant skills
-  ⚠️ Missing skills
-  🗺️ Step-by-step learning roadmap
-  ❓ Expected interview questions
+  -✅ Existing relevant skills
+  -⚠️ Missing skills
+  -🗺️ Step-by-step learning roadmap
+  -❓ Expected interview questions
 6. The report is saved to the database and accessible anytime under History.
 
