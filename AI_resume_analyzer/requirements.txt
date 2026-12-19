@@ -1,0 +1,8 @@
+flask
+sqlalchemy
+pymysql
+python-dotenv
+google-genai
+PyPDF2
+python-docx
+gunicorn
