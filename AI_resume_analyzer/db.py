@@ -1,10 +1,23 @@
 import os
+import re
+from dotenv import load_dotenv
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, declarative_base
-from dotenv import load_dotenv
+
 load_dotenv()
 
+# Automatically find isrgrootx1.pem next to db.py (works locally & on Render)
+CERT_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), "isrgrootx1.pem")
+
 DATABASE_URL = os.getenv("DATABASE_URL")
+
+if not DATABASE_URL:
+    raise ValueError("DATABASE_URL is missing. Add it to .env locally and Render Environment Variables.")
+
+# If URL contains ssl_ca=..., replace it with the correct local absolute path
+if "ssl_ca=" in DATABASE_URL:
+    DATABASE_URL = re.sub(r"ssl_ca=[^&]+", f"ssl_ca={CERT_PATH}", DATABASE_URL)
+
 
 # This is the database engine that will be used to connect to the database.
 engine = create_engine(
